@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'none'; script-src 'self' https://telegram.org; style-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+  <title>Ro'yxatdan o'tish</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <main>
+    <h1>Ro'yxatdan o'tish</h1>
+
+    <noscript><p class="notice">Forma ishlashi uchun JavaScript yoqilgan bo'lishi kerak.</p></noscript>
+
+    <p id="outside" class="notice" hidden>
+      Bu sahifa faqat Telegram ichida ishlaydi. Botga kiring, /start yuboring va
+      «📝 Ro'yxatdan o'tish» tugmasini bosing.
+    </p>
+
+    <form id="form" novalidate hidden>
+      <p class="intro">
+        Ma'lumotlaringiz dekanat talabalar ro'yxatini yuritishi va siz bilan
+        bog'lanishi uchun yig'iladi.
+      </p>
+
+      <section class="card">
+        <div class="field">
+          <label for="full_name">F.I.Sh <span class="req" aria-hidden="true">*</span></label>
+          <input id="full_name" name="full_name" type="text" maxlength="100" required
+                 autocomplete="name" autocapitalize="words" placeholder="Karimov Alisher Botirovich"
+                 aria-describedby="full_name_error">
+          <p class="error" id="full_name_error" hidden></p>
+        </div>
+
+        <div class="field">
+          <label for="telegram_link">Telegram manzil</label>
+          <input id="telegram_link" name="telegram_link" type="text" maxlength="64"
+                 autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="@username"
+                 aria-describedby="telegram_link_error">
+          <p class="error" id="telegram_link_error" hidden></p>
+        </div>
+
+        <div class="field">
+          <label for="phone">Telefon raqami <span class="req" aria-hidden="true">*</span></label>
+          <input id="phone" name="phone" type="tel" inputmode="tel" maxlength="32" required
+                 autocomplete="tel" placeholder="+998 90 123 45 67"
+                 aria-describedby="phone_error">
+          <p class="error" id="phone_error" hidden></p>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="field">
+          <label for="university">O'qish joyi (OTM) <span class="req" aria-hidden="true">*</span></label>
+          <input id="university" name="university" type="text" maxlength="120" required
+                 autocomplete="off" list="university_list" aria-describedby="university_error">
+          <datalist id="university_list"></datalist>
+          <p class="error" id="university_error" hidden></p>
+        </div>
+
+        <div class="field">
+          <label for="faculty">Fakultet <span class="req" aria-hidden="true">*</span></label>
+          <input id="faculty" name="faculty" type="text" maxlength="120" required
+                 autocomplete="off" list="faculty_list" aria-describedby="faculty_error">
+          <datalist id="faculty_list"></datalist>
+          <p class="error" id="faculty_error" hidden></p>
+        </div>
+
+        <div class="field">
+          <label for="major">Yo'nalish (mutaxassislik) <span class="req" aria-hidden="true">*</span></label>
+          <input id="major" name="major" type="text" maxlength="120" required
+                 autocomplete="off" aria-describedby="major_error">
+          <p class="error" id="major_error" hidden></p>
+        </div>
+
+        <div class="field">
+          <label for="group_name">Guruh raqami <span class="req" aria-hidden="true">*</span></label>
+          <input id="group_name" name="group_name" type="text" maxlength="40" required
+                 autocomplete="off" aria-describedby="group_name_error">
+          <p class="error" id="group_name_error" hidden></p>
+        </div>
+
+        <div class="field">
+          <label for="extra_info">Qo'shimcha ma'lumotlar <span class="optional">(ixtiyoriy)</span></label>
+          <textarea id="extra_info" name="extra_info" rows="3" maxlength="500"
+                    placeholder="Kurs, turar joy va boshqalar"
+                    aria-describedby="extra_info_error"></textarea>
+          <p class="error" id="extra_info_error" hidden></p>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="consent">
+          <div>
+            <label for="allow_analytics">Ma'lumotlarim tahlil qilinishiga roziman</label>
+            <p class="hint" id="allow_analytics_state">Tahlil qilinmasin</p>
+          </div>
+          <input id="allow_analytics" name="allow_analytics" type="checkbox" role="switch"
+                 aria-describedby="allow_analytics_state">
+        </div>
+      </section>
+
+      <p id="form_error" class="error form-error" role="alert" hidden></p>
+      <button id="save" type="submit">💾 Saqlash</button>
+    </form>
+  </main>
+</body>
+</html>

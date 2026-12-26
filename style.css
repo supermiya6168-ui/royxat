@@ -1,0 +1,140 @@
+/* Ranglar Telegram mavzusidan olinadi; ikkinchi qiymat — zaxira. */
+:root {
+  color-scheme: light dark;
+  --page: var(--tg-theme-secondary-bg-color, #f1f3f6);
+  --card: var(--tg-theme-section-bg-color, var(--tg-theme-bg-color, #ffffff));
+  --text: var(--tg-theme-text-color, #16181c);
+  --hint: var(--tg-theme-hint-color, #6b7280);
+  --accent: var(--tg-theme-button-color, #2f6fdb);
+  --accent-text: var(--tg-theme-button-text-color, #ffffff);
+  --danger: var(--tg-theme-destructive-text-color, #c62828);
+  --line: color-mix(in srgb, var(--hint) 35%, transparent);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --page: var(--tg-theme-secondary-bg-color, #12151a);
+    --card: var(--tg-theme-section-bg-color, var(--tg-theme-bg-color, #1c2027));
+    --text: var(--tg-theme-text-color, #f2f4f7);
+    --hint: var(--tg-theme-hint-color, #98a1ae);
+    --danger: var(--tg-theme-destructive-text-color, #ff7b72);
+  }
+}
+
+* { box-sizing: border-box; }
+
+[hidden] { display: none !important; }
+
+body {
+  margin: 0;
+  background: var(--page);
+  color: var(--text);
+  font: 16px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+main {
+  max-width: 560px;
+  margin: 0 auto;
+  padding: 20px 16px calc(24px + env(safe-area-inset-bottom));
+}
+
+h1 { margin: 0 0 6px; font-size: 24px; line-height: 1.25; }
+
+.intro { margin: 0 0 16px; color: var(--hint); font-size: 14px; }
+
+.notice { margin: 16px 0; padding: 16px; border-radius: 14px; background: var(--card); }
+
+.card {
+  margin-bottom: 14px;
+  padding: 16px;
+  border-radius: 14px;
+  background: var(--card);
+}
+
+.field + .field { margin-top: 16px; }
+
+label { display: block; font-weight: 600; font-size: 15px; }
+
+.field label { margin-bottom: 6px; }
+
+.req { color: var(--danger); }
+
+.optional, .hint { color: var(--hint); font-weight: 400; font-size: 14px; }
+
+.hint { margin: 2px 0 0; }
+
+input[type="text"], input[type="tel"], textarea {
+  width: 100%;
+  min-height: 46px;
+  padding: 11px 12px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: transparent;
+  color: inherit;
+  font: inherit; /* 16px: iOS fokusda sahifani kattalashtirmaydi */
+}
+
+textarea { resize: vertical; min-height: 88px; }
+
+::placeholder { color: var(--hint); opacity: 0.75; }
+
+input:focus-visible, textarea:focus-visible, button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+[aria-invalid="true"] { border-color: var(--danger) !important; }
+
+.error { margin: 6px 0 0; color: var(--danger); font-size: 14px; }
+
+.form-error { margin: 0 0 12px; }
+
+.consent { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+
+input[role="switch"] {
+  appearance: none;
+  -webkit-appearance: none;
+  position: relative;
+  flex: none;
+  width: 52px;
+  height: 32px;
+  margin: 0;
+  border-radius: 16px;
+  background: var(--hint);
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+input[role="switch"]::after {
+  content: "";
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: #ffffff;
+  transition: transform 0.15s;
+}
+
+input[role="switch"]:checked { background: var(--accent); }
+
+input[role="switch"]:checked::after { transform: translateX(20px); }
+
+button {
+  width: 100%;
+  min-height: 50px;
+  border: 0;
+  border-radius: 12px;
+  background: var(--accent);
+  color: var(--accent-text);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+button:disabled { opacity: 0.6; cursor: default; }
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; }
+}
