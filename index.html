@@ -75,7 +75,8 @@
         <div class="field">
           <label for="major">Yo'nalish (mutaxassislik) <span class="req" aria-hidden="true">*</span></label>
           <input id="major" name="major" type="text" maxlength="120" required
-                 autocomplete="off" aria-describedby="major_error">
+                 autocomplete="off" list="major_list" aria-describedby="major_error">
+          <datalist id="major_list"></datalist>
           <p class="error" id="major_error" hidden></p>
         </div>
 

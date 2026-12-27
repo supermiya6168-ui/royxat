@@ -6,6 +6,7 @@
 // ---------------------------------------------------------------------------
 
 const UNIVERSITIES = [
+  "TIQXMMI Milliy tadqiqot universiteti",
   "O'zbekiston Milliy universiteti",
   "Toshkent davlat texnika universiteti",
   "Toshkent axborot texnologiyalari universiteti",
@@ -15,8 +16,57 @@ const UNIVERSITIES = [
   "Buxoro davlat universiteti",
 ];
 
-// Fakultetingiz nomlarini yozing, masalan: ["Birinchi fakultet", "Ikkinchi fakultet"]
-const FACULTIES = [];
+// Fakultet -> bakalavriat yo'nalishlari (TIQXMMI, 2026/2027-o'quv yili)
+const FACULTIES = {
+  "Gidromelioratsiya fakulteti": [
+    "Suv xo'jaligi va melioratsiya",
+    "Gidrologiya",
+    "Suv ta'minoti muhandislik tizimlari",
+    "Mexanika va matematik modellashtirish",
+  ],
+  "Gidrotexnika qurilishi fakulteti": [
+    "Gidrotexnika va geotexnika muhandisligi",
+    "Gidrotexnika inshootlari va nasos stansiyalaridan foydalanish",
+    "Gidroenergetika",
+    "Qurilish muhandisligi",
+  ],
+  "Qishloq xo'jaligini mexanizatsiyalash fakulteti": [
+    "Qishloq xo'jaligini mexanizatsiyalashtirish",
+    "Transport vositalari muhandisligi",
+    "Mexatronika va robototexnika",
+    "Materialshunoslik",
+    "Metrologiya va standartlashtirish",
+    "Qishloq xo'jaligi mahsulotlarini saqlash va qayta ishlash texnologiyasi",
+  ],
+  "Energetika fakulteti": [
+    "Energetika muhandisligi",
+    "Elektr muhandisligi",
+    "Texnologik jarayonlar va ishlab chiqarishni avtomatlashtirish",
+    "Axborot tizimlari va texnologiyalari",
+    "Dasturiy injiniring",
+    "Sun'iy intellekt",
+  ],
+  "Yer resurslari va kadastr fakulteti": [
+    "Yer kadastri va yer tuzish",
+    "Kadastr",
+    "Geodeziya va geoinformatika",
+    "Kartografiya va masofadan zondlash",
+    "Aerokosmik texnologiyalar",
+  ],
+  "Ekologiya va huquq fakulteti": [
+    "Ekologiya va atrof-muhit muhofazasi",
+    "Yurisprudensiya",
+    "Mehnat muhofazasi va texnika xavfsizligi",
+    "Filologiya va tillarni o'qitish: ingliz tili",
+  ],
+  "Iqtisodiyot fakulteti": [
+    "Iqtisodiyot",
+    "Buxgalteriya hisobi",
+    "Statistika",
+    "Biznesni boshqarish",
+    "Turizm va mehmondo'stlik",
+  ],
+};
 
 // ---------------------------------------------------------------------------
 
@@ -84,11 +134,19 @@ function draftOwner() {
 }
 
 function fillDatalist(id, names) {
+  byId(id).replaceChildren();
   for (const name of names) {
     const option = document.createElement("option");
     option.value = name;
     byId(id).append(option);
   }
+}
+
+function updateMajors() {
+  // Fakultet ro'yxatdan tanlangan bo'lsa faqat uning yo'nalishlari, aks holda hammasi
+  const faculty = byId("faculty").value.trim();
+  fillDatalist("major_list", Object.hasOwn(FACULTIES, faculty)
+    ? FACULTIES[faculty] : Object.values(FACULTIES).flat());
 }
 
 // --- Qoralama (localStorage o'chiq bo'lishi mumkin) --------------------------
@@ -222,8 +280,10 @@ function start() {
   tg.expand();
 
   fillDatalist("university_list", UNIVERSITIES);
-  fillDatalist("faculty_list", FACULTIES);
+  fillDatalist("faculty_list", Object.keys(FACULTIES));
   loadDraft();
+  updateMajors();
+  byId("faculty").addEventListener("input", updateMajors);
   const link = byId("telegram_link");
   const username = telegramUsername();
   if (!link.value && username) link.value = "@" + username;
