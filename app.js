@@ -258,6 +258,7 @@ function submit(event) {
   try {
     // Muvaffaqiyatda Telegram oynani o'zi yopadi, javobni bot chatda yozadi
     tg.sendData(payload);
+      window.localStorage.removeItem(DRAFT_KEY);
   } catch (error) {
     setSending(false);
     showFormError(failed);
